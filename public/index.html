@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma interativa sobre segurança alimentar, HACCP e controlo de conformidade.">
+  <title>Food Safety Experience</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#inicio" aria-label="Food Safety Experience - início">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>Food Safety Experience</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#conteudos">Conteúdos</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#conta">Conta</a>
+      </nav>
+
+      <button id="tema" class="icon-button" type="button" aria-label="Alternar tema" title="Alternar tema">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Qualidade e segurança alimentar</p>
+          <h1>Aprender, testar conhecimentos e acompanhar o progresso.</h1>
+          <p class="hero-copy">
+            Uma experiência interativa sobre boas práticas, HACCP e controlo preventivo em restauração e hotelaria.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#quiz">Começar o quiz</a>
+            <a class="button secondary" href="#sobre">Explorar conteúdos</a>
+          </div>
+        </div>
+
+        <div class="hero-visual card" aria-label="Ilustração de segurança alimentar">
+          <img src="food-safety.svg" alt="Ilustração relacionada com segurança alimentar">
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Sobre o projeto</p>
+          <h2>Segurança alimentar de forma simples e prática</h2>
+        </div>
+        <div class="content-grid three-columns">
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">01</span>
+            <h3>Prevenção</h3>
+            <p>Identificação de perigos e adoção de medidas preventivas antes de surgirem problemas.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">02</span>
+            <h3>Controlo</h3>
+            <p>Acompanhamento de pontos críticos, temperaturas, higiene e procedimentos de trabalho.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-icon" aria-hidden="true">03</span>
+            <h3>Melhoria</h3>
+            <p>Registo de resultados e revisão contínua para reforçar a conformidade e a qualidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="conteudos" class="section section-muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Conteúdos principais</p>
+          <h2>Conceitos essenciais</h2>
+        </div>
+        <div class="content-grid two-columns">
+          <article class="card content-card">
+            <h3>HACCP</h3>
+            <p>Metodologia preventiva que analisa perigos e define pontos críticos de controlo ao longo do processo alimentar.</p>
+          </article>
+          <article class="card content-card">
+            <h3>Boas práticas de higiene</h3>
+            <p>Incluem higiene pessoal, limpeza, prevenção de contaminação cruzada e conservação adequada dos alimentos.</p>
+          </article>
+          <article class="card content-card">
+            <h3>Controlo de temperatura</h3>
+            <p>A monitorização ajuda a reduzir riscos associados ao crescimento de microrganismos e à conservação inadequada.</p>
+          </article>
+          <article class="card content-card">
+            <h3>Rastreabilidade</h3>
+            <p>Os registos permitem acompanhar produtos, ocorrências e medidas tomadas ao longo da cadeia alimentar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section">
+      <div class="container narrow">
+        <div class="section-heading center">
+          <p class="eyebrow">Teste rápido</p>
+          <h2>Confirma os teus conhecimentos</h2>
+          <p>Ao terminares, o resultado pode ser guardado na tua conta.</p>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="quiz-meta">
+            <span id="quiz-progresso">Pergunta 1 de 4</span>
+            <span id="quiz-pontuacao">0 pontos</span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="barra-progresso"></span></div>
+          <h3 id="pergunta"></h3>
+          <div id="opcoes" class="quiz-options"></div>
+          <p id="resultado" class="feedback" aria-live="polite"></p>
+          <button id="proxima" class="button primary hidden" type="button">Próxima pergunta</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="conta" class="section section-muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Autenticação</p>
+          <h2>Área pessoal</h2>
+          <p id="estado-conta">Cria uma conta ou inicia sessão para guardar o histórico dos teus resultados.</p>
+        </div>
+
+        <div id="auth-area" class="auth-grid">
+          <form id="form-login" class="card form-card" novalidate>
+            <h3>Iniciar sessão</h3>
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+
+            <label for="login-password">Palavra-passe</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+
+            <button class="button primary full-width" type="submit">Entrar</button>
+            <p id="login-message" class="form-message" aria-live="polite"></p>
+          </form>
+
+          <form id="form-register" class="card form-card" novalidate>
+            <h3>Criar conta</h3>
+            <label for="register-name">Nome</label>
+            <input id="register-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+
+            <label for="register-email">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required>
+
+            <label for="register-password">Palavra-passe</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <small>Usa pelo menos 8 caracteres.</small>
+
+            <button class="button primary full-width" type="submit">Registar</button>
+            <p id="register-message" class="form-message" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div id="dashboard" class="card dashboard hidden">
+          <div class="dashboard-header">
+            <div>
+              <p class="eyebrow">Sessão ativa</p>
+              <h3 id="user-name">Utilizador</h3>
+              <p id="user-email"></p>
+            </div>
+            <button id="logout" class="button secondary" type="button">Terminar sessão</button>
+          </div>
+          <div>
+            <h4>Histórico de resultados</h4>
+            <div id="historico" class="history-list">
+              <p class="empty-state">Ainda não existem resultados guardados.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>Food Safety Experience</p>
+      <p>Projeto com HTML, CSS, JavaScript, Node.js e MySQL.</p>
+    </div>
+  </footer>
+</body>
+</html>
